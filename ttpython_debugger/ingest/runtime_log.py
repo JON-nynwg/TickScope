@@ -3,7 +3,8 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+
+from ._util import iter_lines
 
 
 @dataclass
@@ -22,7 +23,7 @@ def read_runtime_log(path: Path) -> list[EndToEndRecord]:
     preambles or partial logs).
     """
     out: list[EndToEndRecord] = []
-    for line in _iter_lines(path):
+    for line in iter_lines(path):
         e = json.loads(line)
         if "latency_ms" not in e:
             continue
@@ -35,10 +36,3 @@ def read_runtime_log(path: Path) -> list[EndToEndRecord]:
         ))
     return out
 
-
-def _iter_lines(path: Path) -> Iterable[str]:
-    with path.open() as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield line

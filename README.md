@@ -49,6 +49,8 @@ Per-SQ deadlines:
 
 Pass `--runtime-log`, `--sq-timing`, or both.
 
+Add `--json` to get machine-readable output (handy for scripts and CI).
+
 ## Inputs
 
 **Deadlines spec (YAML)**, see `examples/deadlines/eval_etl.yaml`:
