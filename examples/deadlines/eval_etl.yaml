@@ -1,0 +1,10 @@
+workload: eval_etl
+
+end_to_end_deadline_ms: 100.0
+
+per_sq_deadlines:
+  senml_parse: 1.00
+  bloom_filter: 0.50
+  range_filter: 0.50
+  interpolation: 2.00
+  mqtt_publish: 5.00
